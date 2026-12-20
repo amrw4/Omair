@@ -6,7 +6,7 @@ Auth::requireLogin();
 if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!Csrf::verify($_POST['_csrf']??null)){http_response_code(419);exit('انتهت صلاحية الطلب.');}
  $id=(int)($_POST['id']??0);$action=(string)($_POST['action']??'');
- if($action==='status' && in_array($_POST['status']??'', ['new','read','replied','archived'],true)){$st=$pdo->prepare('UPDATE messages SET status=:s,read_at=CASE WHEN :s2 IN ("read","replied","archived") THEN COALESCE(read_at,NOW()) ELSE read_at END WHERE id=:id');$st->execute(['s'=>$_POST['status'],'s2'=>$_POST['status'],'id'=>$id]);}
+ if($action==='status' && in_array($_POST['status']??'', ['new','read','replied','archived'],true)){$st=$pdo->prepare('UPDATE messages SET status=:s,read_at=CASE WHEN :s2 IN ('read','replied','archived') THEN COALESCE(read_at,NOW()) ELSE read_at END WHERE id=:id');$st->execute(['s'=>$_POST['status'],'s2'=>$_POST['status'],'id'=>$id]);}
  if($action==='delete'){$st=$pdo->prepare('DELETE FROM messages WHERE id=?');$st->execute([$id]);}
 }
 $status=(string)($_GET['status']??'');if(!in_array($status,['','new','read','replied','archived'],true))$status='';
