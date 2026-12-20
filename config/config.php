@@ -2,12 +2,13 @@
 declare(strict_types=1);
 
 /*
- * انسخ هذا الملف إلى إعدادات الاستضافة وعدّل بيانات قاعدة البيانات.
- * لا تضع هذا الملف داخل public إذا كان DocumentRoot قابلاً للتحديد.
+ * الإعدادات العامة للمشروع.
+ * على الاستضافة أنشئ config/config.local.php وضع بيانات الاتصال فيه.
+ * لا ترفع config.local.php إلى GitHub ولا تضع أسراراً في هذا الملف.
  */
-return [
+$defaults = [
     'app' => [
-        'name' => 'My Personal Site',
+        'name' => 'Omair Personal Site',
         'base_url' => rtrim((string)(getenv('APP_URL') ?: 'https://example.com'), '/'),
         'timezone' => getenv('APP_TIMEZONE') ?: 'Asia/Aden',
         'debug' => filter_var(getenv('APP_DEBUG') ?: '0', FILTER_VALIDATE_BOOL),
@@ -33,3 +34,12 @@ return [
         'uploads' => dirname(__DIR__) . '/public/uploads',
     ],
 ];
+
+$localFile = __DIR__ . '/config.local.php';
+$local = is_file($localFile) ? require $localFile : [];
+
+if (!is_array($local)) {
+    throw new RuntimeException('ملف config.local.php يجب أن يعيد مصفوفة إعدادات.');
+}
+
+return array_replace_recursive($defaults, $local);
