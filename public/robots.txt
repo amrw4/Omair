@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /app/
+Disallow: /config/
+Disallow: /database/
+Disallow: /storage/
+Sitemap: sitemap.php
