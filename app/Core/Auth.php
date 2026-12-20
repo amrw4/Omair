@@ -9,7 +9,8 @@ final class Auth
     public static function attempt(PDO $pdo, string $username, string $password): bool
     {
         $stmt = $pdo->prepare('SELECT id, username, password_hash, is_active FROM users WHERE username = :username OR email = :email LIMIT 1');
-        $identity = trim($username);\n        $stmt->execute(['username' => $identity, 'email' => $identity]);
+        $identity = trim($username);
+        $stmt->execute(['username' => $identity, 'email' => $identity]);
         $user = $stmt->fetch();
         if (!$user || !(int)$user['is_active'] || !password_verify($password, $user['password_hash'])) return false;
         session_regenerate_id(true);
