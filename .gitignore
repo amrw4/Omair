@@ -1,0 +1,15 @@
+# Private production configuration
+/config/config.local.php
+
+# Runtime data
+/storage/cache/*
+!/storage/cache/.htaccess
+/public/uploads/*
+!/public/uploads/.htaccess
+
+# Local/editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
