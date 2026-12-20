@@ -23,5 +23,5 @@ $counts = [
 <?php endforeach; ?></section>
 <section class="panel"><h2>أقسام الإدارة</h2><div class="quick-links">
 <a href="settings.php">إعدادات الموقع</a><a href="portfolio.php">معرض الأعمال</a><a href="services.php">الخدمات</a><a href="messages.php">رسائل التواصل</a><a href="links.php">الروابط الاجتماعية</a><a href="pages.php">الصفحات</a><a href="media.php">مكتبة الوسائط</a>
-</div><p class="muted">سيتم تفعيل صفحات إدارة المحتوى تباعاً ضمن مراحل البناء.</p></section>
+</div><p class="muted">يمكنك إدارة محتوى الموقع وإعداداته من الأقسام أعلاه.</p></section>
 </main></body></html>
