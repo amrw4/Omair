@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/app/Helpers/bootstrap.php';
+use App\Core\Csrf;use App\Core\Validator;
+$sent=false;$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ if(!Csrf::verify($_POST['_csrf']??null)){http_response_code(419);exit('انتهت صلاحية الطلب.');}
+ $name=trim((string)($_POST['name']??''));$email=trim((string)($_POST['email']??''));$subject=trim((string)($_POST['subject']??''));$message=trim((string)($_POST['message']??''));
+ if($name===''||!Validator::email($email)||$message===''||mb_strlen($name)>160||mb_strlen($email)>190||mb_strlen($subject)>190||mb_strlen($message)>10000)$error='تحقق من البيانات المدخلة وحاول مجدداً.';
+ else{$ip=(string)($_SERVER['REMOTE_ADDR']??'');$ipHash=$ip!==''?hash_hmac('sha256',$ip, (string)($config['app']['name']??'site')):null;$ua=substr((string)($_SERVER['HTTP_USER_AGENT']??''),0,500);$st=$pdo->prepare("INSERT INTO messages(sender_name,sender_email,subject,message,ip_hash,user_agent) VALUES(:n,:e,:s,:m,:ip,:ua)");$st->execute(['n'=>$name,'e'=>$email,'s'=>$subject?:null,'m'=>$message,'ip'=>$ipHash,'ua'=>$ua]);$sent=true;}
+}
+?><!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تواصل معي</title><link rel="stylesheet" href="assets/css/site.css"></head><body><header class="site-header"><a class="logo" href="./"><?=e(setting('site_name'))?></a><nav><a href="./">الرئيسية</a></nav></header><main class="section"><h1>أرسل رسالة</h1><?php if($sent):?><p class="notice">وصلت رسالتك بنجاح، شكراً لتواصلك.</p><?php else:?><?php if($error):?><p class="notice"><?=e($error)?></p><?php endif;?><form class="contact-form" method="post"><?=Csrf::field()?><label>الاسم<input name="name" maxlength="160" required></label><label>البريد الإلكتروني<input type="email" name="email" maxlength="190" required></label><label>الموضوع<input name="subject" maxlength="190"></label><label>الرسالة<textarea name="message" rows="7" maxlength="10000" required></textarea></label><button class="button" type="submit">إرسال الرسالة</button></form><?php endif;?></main><style>.contact-form{max-width:650px;background:#fff;padding:25px;border-radius:18px;border:1px solid #e7ebf2}.contact-form label{display:block;margin:15px 0}.contact-form input,.contact-form textarea{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #d7dce5;border-radius:9px;font:inherit}.notice{padding:15px;background:#eaf8ef;border-radius:10px;color:#176b36}</style></body></html>
