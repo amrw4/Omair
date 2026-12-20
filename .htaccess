@@ -1,0 +1,18 @@
+Options -Indexes
+RewriteEngine On
+
+# Never expose application internals, SQL dumps, or private configuration.
+RewriteRule ^(?:app|config|database|storage)(?:/|$) - [F,L,NC]
+<FilesMatch "^(?:\.env(?:\..*)?|config\.local\.php|composer\.(?:json|lock)|README\.md)$">
+  Require all denied
+</FilesMatch>
+
+# Serve public assets and public PHP endpoints from /public while keeping
+# /admin available at the project root.
+RewriteRule ^assets/(.*)$ public/assets/$1 [L,NC]
+RewriteRule ^uploads/(.*)$ public/uploads/$1 [L,NC]
+RewriteRule ^(index|portfolio|page|contact|manifest)\.php$ public/$1.php [L,NC]
+RewriteRule ^sw\.js$ public/sw.js [L,NC]
+
+# The homepage.
+RewriteRule ^$ public/index.php [L]
